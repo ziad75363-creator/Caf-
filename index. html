@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cafe Order</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #111, #333);
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 15px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      animation: fade 1s ease-in;
+    }
+
+    input, textarea {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      background: orange;
+      color: black;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: gold;
+    }
+
+    @keyframes fade {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>☕ Zizo Cafe</h1>
+
+<div class="box">
+  <input id="name" placeholder="اسمك">
+  <input id="table" placeholder="رقم الترابيزة">
+  <textarea id="order" placeholder="اكتب طلبك"></textarea>
+
+  <button onclick="sendOrder()">إرسال الطلب</button>
+
+  <p id="result"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+  emailjs.init("YOUR_PUBLIC_KEY");
+
+  function sendOrder() {
+    let orderId = "A-" + Math.floor(Math.random() * 10000);
+
+    emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+      name: document.getElementById("name").value,
+      table: document.getElementById("table").value,
+      message: document.getElementById("order").value,
+      order_id: orderId
+    });
+
+    document.getElementById("result").innerHTML =
+      "✔ تم إرسال الطلب رقم: " + orderId;
+  }
+</script>
+
+</body>
+</html>
